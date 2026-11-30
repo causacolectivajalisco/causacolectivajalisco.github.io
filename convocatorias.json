@@ -1,0 +1,214 @@
+{
+  "programas": [
+    {
+      "id": "1",
+      "nombre": "Buscador estatal Mis Programas Jalisco",
+      "fuente": "https://misprogramas.jalisco.gob.mx/",
+      "estado": "Directorio / inscripción no confirmada",
+      "inicio": null,
+      "cierre": null,
+      "verificado": null,
+      "nota": "Directorio oficial"
+    },
+    {
+      "id": "2",
+      "nombre": "Portal de becas de la Secretaría de Educación",
+      "fuente": "https://apprende.jalisco.gob.mx/estudiantes/",
+      "estado": "Directorio / inscripción no confirmada",
+      "inicio": null,
+      "cierre": null,
+      "verificado": null,
+      "nota": "Portal de consulta"
+    },
+    {
+      "id": "3",
+      "nombre": "Becas Jalisco Contigo 2026",
+      "fuente": "https://apprende.jalisco.gob.mx/direccion-becas/becas-jalisco-contigo/",
+      "estado": "Directorio / inscripción no confirmada",
+      "inicio": null,
+      "cierre": null,
+      "verificado": null,
+      "nota": "Canal de solicitud: instancias gubernamentales competentes"
+    },
+    {
+      "id": "4",
+      "nombre": "IDEFT: cursos de capacitación para el trabajo",
+      "fuente": "https://ideft.edu.mx/",
+      "estado": "Directorio / inscripción no confirmada",
+      "inicio": null,
+      "cierre": null,
+      "verificado": null,
+      "nota": "Oferta sujeta a plantel y cupo"
+    },
+    {
+      "id": "5",
+      "nombre": "Fuerza Mujeres",
+      "fuente": "https://rumboalaigualdad.jalisco.gob.mx/fuerza-mujeres-2026",
+      "estado": "Directorio / inscripción no confirmada",
+      "inicio": null,
+      "cierre": null,
+      "verificado": null,
+      "nota": "Convocatoria 2026 cerrada"
+    },
+    {
+      "id": "6",
+      "nombre": "DIF Jalisco: programas de asistencia",
+      "fuente": "https://difjalisco.gob.mx/programas-sociales",
+      "estado": "Directorio / inscripción no confirmada",
+      "inicio": null,
+      "cierre": null,
+      "verificado": null,
+      "nota": "Portal institucional"
+    },
+    {
+      "id": "7",
+      "nombre": "Centros de Día para personas mayores",
+      "fuente": "https://difjalisco.gob.mx/programas-sociales/seguridad-grupos-vulnerables/centros-dia",
+      "estado": "Directorio / inscripción no confirmada",
+      "inicio": null,
+      "cierre": null,
+      "verificado": null,
+      "nota": "Servicio · verifica sede y disponibilidad"
+    },
+    {
+      "id": "8",
+      "nombre": "Guadalajara: todos los programas sociales 2026",
+      "fuente": "https://transparenciagdl.guadalajara.gob.mx/sites/default/files/html/programas_sociales.html",
+      "estado": "Directorio / inscripción no confirmada",
+      "inicio": null,
+      "cierre": null,
+      "verificado": null,
+      "nota": "Directorio municipal oficial"
+    },
+    {
+      "id": "9",
+      "nombre": "Hecho por Tapatías",
+      "fuente": "https://transparenciagdl.guadalajara.gob.mx/sites/default/files/html/programas_sociales.html",
+      "estado": "Directorio / inscripción no confirmada",
+      "inicio": null,
+      "cierre": null,
+      "verificado": null,
+      "nota": "Programa 2026 · verificar cupo"
+    },
+    {
+      "id": "10",
+      "nombre": "Corazones en Acción",
+      "fuente": "https://transparenciagdl.guadalajara.gob.mx/sites/default/files/html/programas_sociales.html",
+      "estado": "Directorio / inscripción no confirmada",
+      "inicio": null,
+      "cierre": null,
+      "verificado": null,
+      "nota": "Programa municipal · revisar convocatoria"
+    },
+    {
+      "id": "11",
+      "nombre": "Guadalajara Bilingüe",
+      "fuente": "https://transparenciagdl.guadalajara.gob.mx/sites/default/files/html/programas_sociales.html",
+      "estado": "Directorio / inscripción no confirmada",
+      "inicio": null,
+      "cierre": null,
+      "verificado": null,
+      "nota": "Oferta formativa · confirmar periodo"
+    },
+    {
+      "id": "12",
+      "nombre": "Zapopan: catálogo de programas sociales",
+      "fuente": "https://portal.zapopan.gob.mx/programas_sociales/",
+      "estado": "Directorio / inscripción no confirmada",
+      "inicio": null,
+      "cierre": null,
+      "verificado": null,
+      "nota": "Directorio municipal oficial"
+    },
+    {
+      "id": "13",
+      "nombre": "Mi Estancia Zapopan",
+      "fuente": "https://portal.zapopan.gob.mx/programas_sociales/miestancia.html",
+      "estado": "Directorio / inscripción no confirmada",
+      "inicio": null,
+      "cierre": null,
+      "verificado": null,
+      "nota": "Programa 2026 · verificar periodo"
+    },
+    {
+      "id": "14",
+      "nombre": "Zapopan: formación y oportunidades para personas mayores",
+      "fuente": "https://portal.zapopan.gob.mx/convocatorias/mailing_programas.pdf",
+      "estado": "Directorio / inscripción no confirmada",
+      "inicio": null,
+      "cierre": null,
+      "verificado": null,
+      "nota": "Material informativo · revisar vigencia"
+    },
+    {
+      "id": "15",
+      "nombre": "Tlaquepaque: programas sociales 2026",
+      "fuente": "https://apitransparencia.tlaquepaque.gob.mx/assets/biblioteca/e1c5dd7af3437d62e9855f8303c498d8.pdf",
+      "estado": "Directorio / inscripción no confirmada",
+      "inicio": null,
+      "cierre": null,
+      "verificado": null,
+      "nota": "Reglas 2026 publicadas; sin registro abierto confirmado"
+    },
+    {
+      "id": "16",
+      "nombre": "Mujeres Líderes de Esperanza",
+      "fuente": "https://www.tlaquepaque.gob.mx/desglose_post?id=4334",
+      "estado": "Directorio / inscripción no confirmada",
+      "inicio": null,
+      "cierre": null,
+      "verificado": null,
+      "nota": "Operación reportada en agosto de 2026; sin registro confirmado"
+    },
+    {
+      "id": "17",
+      "nombre": "Tlajomulco: programas sociales 2026",
+      "fuente": "https://transparencia.tlajomulco.gob.mx/node/11",
+      "estado": "Directorio / inscripción no confirmada",
+      "inicio": null,
+      "cierre": null,
+      "verificado": null,
+      "nota": "Directorio municipal oficial"
+    },
+    {
+      "id": "18",
+      "nombre": "Creciendo Juntos: capacitación para negocios",
+      "fuente": "https://tlajomulco.gob.mx/comunicacion-institucional/gerado-quirino-impulsa-emprendedores-de-tlajo-con-el-programa-creciendo",
+      "estado": "Directorio / inscripción no confirmada",
+      "inicio": null,
+      "cierre": null,
+      "verificado": null,
+      "nota": "Convocatoria 2026 · consultar registro"
+    },
+    {
+      "id": "19",
+      "nombre": "Tonalá: programas sociales municipales",
+      "fuente": "https://portal-transparencia.tonala.gob.mx/18-el-gobierno-municipal-tiene-a-la-vista-de-toda-persona-en-formato-abierto-accesible-y-electronico-informacion-sobre-todos-los-programas-sociales-prevalecientes-en-el-municipio-y-esta-actualizada/",
+      "estado": "Directorio / inscripción no confirmada",
+      "inicio": null,
+      "cierre": null,
+      "verificado": null,
+      "nota": "Directorio municipal oficial"
+    },
+    {
+      "id": "20",
+      "nombre": "Instituto Municipal de la Mujer de Tonalá",
+      "fuente": "https://mujer.tonala.gob.mx/mision/",
+      "estado": "Directorio / inscripción no confirmada",
+      "inicio": null,
+      "cierre": null,
+      "verificado": null,
+      "nota": "Institución municipal · consulta de oferta"
+    },
+    {
+      "id": "21",
+      "nombre": "DIF Tonalá: programas de atención",
+      "fuente": "https://dif.tonala.gob.mx/",
+      "estado": "Directorio / inscripción no confirmada",
+      "inicio": null,
+      "cierre": null,
+      "verificado": null,
+      "nota": "Normativa de programas · verificar operación"
+    }
+  ]
+}
