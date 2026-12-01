@@ -11,34 +11,81 @@ permissions:
 jobs:
   verificar:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
 
     steps:
       - name: Descargar archivos del portal
         uses: actions/checkout@v4
 
-      - name: Validar archivo de convocatorias
+      - name: Validar archivo JSON
         run: python3 -m json.tool convocatorias.json > /dev/null
 
-      - name: Consultar fuentes oficiales
+      - name: Monitorear fuentes estatales y municipales
         run: |
           python3 - <<'PY'
           import urllib.request
-          fuentes = [
-              "https://misprogramas.jalisco.gob.mx/",
-              "https://guadalajara.gob.mx/",
-              "https://www.zapopan.gob.mx/",
-              "https://www.tlaquepaque.gob.mx/",
-              "https://tlajomulco.gob.mx/",
-              "https://tonala.gob.mx/"
-          ]
-          for url in fuentes:
-              try:
-                  req = urllib.request.Request(
-                      url, headers={"User-Agent": "CCJ-Monitor/1.0"}
-                  )
-                  with urllib.request.urlopen(req, timeout=25) as r:
-                      print(f"{url}: HTTP {r.status}")
-              except Exception as e:
-                  print(f"Pendiente de revision: {url}: {e}")
+          import time
+          import hashlib
+
+          fuentes = {
+              "Mis Programas Jalisco":
+                  "https://misprogramas.jalisco.gob.mx/",
+              "Buscador estatal":
+                  "https://misprogramas.jalisco.gob.mx/programas/panel/buscar?clasificacion=Programa+Social",
+              "Direccion de Becas":
+                  "https://apprende.jalisco.gob.mx/direccion-becas/",
+              "Portal de estudiantes":
+                  "https://apprende.jalisco.gob.mx/estudiantes/",
+              "Gobierno de Jalisco":
+                  "https://www.jalisco.gob.mx/",
+              "Asistencia Social":
+                  "https://ssas.jalisco.gob.mx/",
+              "DIF Jalisco":
+                  "https://difjalisco.gob.mx/",
+              "Igualdad Sustantiva":
+                  "https://igualdad.jalisco.gob.mx/",
+              "Desarrollo Economico":
+                  "https://sedeco.jalisco.gob.mx/",
+              "Periodico Oficial":
+                  "https://periodicooficial.jalisco.gob.mx/",
+              "Guadalajara":
+                  "https://guadalajara.gob.mx/",
+              "Zapopan":
+                  "https://www.zapopan.gob.mx/",
+              "Tlaquepaque":
+                  "https://www.tlaquepaque.gob.mx/",
+              "Tlajomulco":
+                  "https://tlajomulco.gob.mx/",
+              "Tonala":
+                  "https://tonala.gob.mx/"
+          }
+
+          correctas = 0
+          pendientes = 0
+
+          for nombre, url in fuentes.items():
+              for intento in range(3):
+                  try:
+                      req = urllib.request.Request(
+                          url,
+                          headers={"User-Agent": "CCJ-Monitor/2.0"}
+                      )
+                      with urllib.request.urlopen(req, timeout=15) as r:
+                          contenido = r.read(2000000)
+                          huella = hashlib.sha256(contenido).hexdigest()
+                          print(f"{nombre}: HTTP {r.status}")
+                          print(f"Huella: {huella}")
+                          correctas += 1
+                      break
+                  except Exception as e:
+                      if intento == 2:
+                          pendientes += 1
+                          print(f"::warning::{nombre}: {e}")
+                      else:
+                          time.sleep(3)
+
+          print(f"Fuentes accesibles: {correctas}")
+          print(f"Fuentes pendientes: {pendientes}")
+          if correctas == 0:
+              raise SystemExit(1)
           PY
