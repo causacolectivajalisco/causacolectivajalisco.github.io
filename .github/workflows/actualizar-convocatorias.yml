@@ -191,3 +191,17 @@ jobs:
           path: .ccj-monitor/reporte.json
           include-hidden-files: true
           retention-days: 30
+      - name: Extraer posibles convocatorias CCJ V4
+        run: python3 extraer_convocatorias.py
+
+      - name: Validar reporte de convocatorias
+        run: |
+          python3 -m json.tool .ccj-monitor/convocatorias_detectadas.json > /dev/null
+
+      - name: Guardar reporte de convocatorias detectadas
+        uses: actions/upload-artifact@v4
+        with:
+          name: convocatorias-detectadas-ccj
+          path: .ccj-monitor/convocatorias_detectadas.json
+          include-hidden-files: true
+          retention-days: 30
