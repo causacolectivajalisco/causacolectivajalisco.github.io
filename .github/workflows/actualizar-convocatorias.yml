@@ -8,10 +8,14 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: monitoreo-ccj
+  cancel-in-progress: false
+
 jobs:
   verificar:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
 
     steps:
       - name: Descargar archivos del portal
@@ -20,72 +24,170 @@ jobs:
       - name: Validar archivo JSON
         run: python3 -m json.tool convocatorias.json > /dev/null
 
-      - name: Monitorear fuentes estatales y municipales
+      - name: Recuperar historial anterior
+        uses: actions/cache/restore@v4
+        with:
+          path: .ccj-monitor
+          key: ccj-v3-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            ccj-v3-
+
+      - name: Detectar cambios en fuentes oficiales
         run: |
           python3 - <<'PY'
           import urllib.request
-          import time
           import hashlib
+          import json
+          import time
+          from pathlib import Path
+          from datetime import datetime
+          from zoneinfo import ZoneInfo
 
           fuentes = {
-              "Mis Programas Jalisco":
-                  "https://misprogramas.jalisco.gob.mx/",
-              "Buscador estatal":
-                  "https://misprogramas.jalisco.gob.mx/programas/panel/buscar?clasificacion=Programa+Social",
-              "Direccion de Becas":
-                  "https://apprende.jalisco.gob.mx/direccion-becas/",
-              "Portal de estudiantes":
-                  "https://apprende.jalisco.gob.mx/estudiantes/",
-              "Gobierno de Jalisco":
-                  "https://www.jalisco.gob.mx/",
-              "Asistencia Social":
-                  "https://ssas.jalisco.gob.mx/",
-              "DIF Jalisco":
-                  "https://difjalisco.gob.mx/",
-              "Igualdad Sustantiva":
-                  "https://igualdad.jalisco.gob.mx/",
-              "Desarrollo Economico":
-                  "https://sedeco.jalisco.gob.mx/",
-              "Periodico Oficial":
-                  "https://periodicooficial.jalisco.gob.mx/",
-              "Guadalajara":
-                  "https://guadalajara.gob.mx/",
-              "Zapopan":
-                  "https://www.zapopan.gob.mx/",
-              "Tlaquepaque":
-                  "https://www.tlaquepaque.gob.mx/",
-              "Tlajomulco":
-                  "https://tlajomulco.gob.mx/",
-              "Tonala":
-                  "https://tonala.gob.mx/"
+              "Mis Programas Jalisco": "https://misprogramas.jalisco.gob.mx/",
+              "Buscador estatal": "https://misprogramas.jalisco.gob.mx/programas/panel/buscar?clasificacion=Programa+Social",
+              "Direccion de Becas": "https://apprende.jalisco.gob.mx/direccion-becas/",
+              "Portal de estudiantes": "https://apprende.jalisco.gob.mx/estudiantes/",
+              "Gobierno de Jalisco": "https://www.jalisco.gob.mx/",
+              "Asistencia Social": "https://ssas.jalisco.gob.mx/",
+              "DIF Jalisco": "https://difjalisco.gob.mx/",
+              "Igualdad Sustantiva": "https://igualdad.jalisco.gob.mx/",
+              "Desarrollo Economico": "https://sedeco.jalisco.gob.mx/",
+              "Periodico Oficial": "https://periodicooficial.jalisco.gob.mx/",
+              "Guadalajara": "https://guadalajara.gob.mx/",
+              "Zapopan": "https://www.zapopan.gob.mx/",
+              "Tlaquepaque": "https://www.tlaquepaque.gob.mx/",
+              "Tlajomulco": "https://tlajomulco.gob.mx/",
+              "Tonala": "https://tonala.gob.mx/"
           }
 
+          carpeta = Path(".ccj-monitor")
+          carpeta.mkdir(exist_ok=True)
+          archivo = carpeta / "historial.json"
+
+          anterior = {}
+          if archivo.exists():
+              anterior = json.loads(
+                  archivo.read_text(encoding="utf-8")
+              )
+
+          historial = dict(anterior)
+          fecha = datetime.now(
+              ZoneInfo("America/Mexico_City")
+          ).isoformat()
+
+          reporte = []
           correctas = 0
+          cambios = 0
+          nuevas = 0
           pendientes = 0
+          iguales = 0
 
           for nombre, url in fuentes.items():
               for intento in range(3):
                   try:
                       req = urllib.request.Request(
                           url,
-                          headers={"User-Agent": "CCJ-Monitor/2.0"}
+                          headers={"User-Agent": "CCJ-Monitor/3.0"}
                       )
-                      with urllib.request.urlopen(req, timeout=15) as r:
+
+                      with urllib.request.urlopen(
+                          req, timeout=15
+                      ) as r:
                           contenido = r.read(2000000)
-                          huella = hashlib.sha256(contenido).hexdigest()
-                          print(f"{nombre}: HTTP {r.status}")
-                          print(f"Huella: {huella}")
-                          correctas += 1
+
+                      huella = hashlib.sha256(
+                          contenido
+                      ).hexdigest()
+
+                      previo = anterior.get(nombre, {})
+
+                      if not previo.get("huella"):
+                          estado = "Primera consulta"
+                          nuevas += 1
+                      elif previo["huella"] != huella:
+                          estado = "Cambio detectado"
+                          cambios += 1
+                      else:
+                          estado = "Sin cambios"
+                          iguales += 1
+
+                      historial[nombre] = {
+                          "url": url,
+                          "huella": huella,
+                          "ultima_consulta_exitosa": fecha,
+                          "estado": estado
+                      }
+
+                      reporte.append({
+                          "fuente": nombre,
+                          "estado": estado,
+                          "url": url
+                      })
+
+                      print(f"{nombre}: {estado}")
+                      correctas += 1
                       break
+
                   except Exception as e:
                       if intento == 2:
                           pendientes += 1
                           print(f"::warning::{nombre}: {e}")
+                          reporte.append({
+                              "fuente": nombre,
+                              "estado": "Pendiente de revision",
+                              "url": url
+                          })
                       else:
                           time.sleep(3)
 
+          archivo.write_text(
+              json.dumps(
+                  historial, ensure_ascii=False, indent=2
+              ),
+              encoding="utf-8"
+          )
+
+          resultado = {
+              "fecha": fecha,
+              "fuentes_accesibles": correctas,
+              "cambios_detectados": cambios,
+              "primeras_consultas": nuevas,
+              "sin_cambios": iguales,
+              "fuentes_pendientes": pendientes,
+              "detalle": reporte
+          }
+
+          (carpeta / "reporte.json").write_text(
+              json.dumps(
+                  resultado, ensure_ascii=False, indent=2
+              ),
+              encoding="utf-8"
+          )
+
+          print("===== RESUMEN CCJ V3.0 =====")
+          print(f"Fecha: {fecha}")
           print(f"Fuentes accesibles: {correctas}")
+          print(f"Cambios detectados: {cambios}")
+          print(f"Primeras consultas: {nuevas}")
+          print(f"Sin cambios: {iguales}")
           print(f"Fuentes pendientes: {pendientes}")
+
           if correctas == 0:
               raise SystemExit(1)
           PY
+
+      - name: Guardar historial de consultas
+        uses: actions/cache/save@v4
+        with:
+          path: .ccj-monitor
+          key: ccj-v3-${{ github.run_id }}-${{ github.run_attempt }}
+
+      - name: Generar reporte descargable
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: reporte-monitoreo-ccj
+          path: .ccj-monitor/reporte.json
+          include-hidden-files: true
+          retention-days: 30
