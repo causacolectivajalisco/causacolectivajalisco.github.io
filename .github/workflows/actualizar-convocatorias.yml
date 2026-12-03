@@ -206,7 +206,7 @@ jobs:
           include-hidden-files: true
           retention-days: 30
 
-                - name: Validar convocatorias CCJ V5
+      - name: Validar convocatorias CCJ V5
         run: python3 validar_convocatorias.py
 
       - name: Verificar reporte de validacion
@@ -220,22 +220,3 @@ jobs:
           path: .ccj-monitor/convocatorias_validadas.json
           include-hidden-files: true
           retention-days: 30
-
-                - name: Validar convocatorias CCJ V5
-        run: python3 validar_convocatorias.py
-
-      - name: Verificar reporte de validacion
-        run: |
-          python3 -m json.tool .ccj-monitor/convocatorias_validadas.json > /dev/null
-
-      - name: Guardar reporte de convocatorias validadas
-        uses: actions/upload-artifact@v4
-        with:
-          name: convocatorias-validadas-ccj
-          path: .ccj-monitor/convocatorias_validadas.json
-          include-hidden-files: true
-          retention-days: 30
-
-          
-
-          
