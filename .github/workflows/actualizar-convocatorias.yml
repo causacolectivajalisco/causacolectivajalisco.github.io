@@ -220,3 +220,23 @@ jobs:
           path: .ccj-monitor/convocatorias_validadas.json
           include-hidden-files: true
           retention-days: 30
+
+      - name: Instalar lector de documentos PDF
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y poppler-utils
+
+      - name: Depurar convocatorias CCJ V51
+        run: python3 depurar_convocatorias.py
+
+      - name: Verificar reporte de depuracion
+        run: |
+          python3 -m json.tool .ccj-monitor/convocatorias_depuradas.json > /dev/null
+
+      - name: Guardar reporte de convocatorias depuradas
+        uses: actions/upload-artifact@v4
+        with:
+          name: convocatorias-depuradas-ccj
+          path: .ccj-monitor/convocatorias_depuradas.json
+          include-hidden-files: true
+          retention-days: 30
