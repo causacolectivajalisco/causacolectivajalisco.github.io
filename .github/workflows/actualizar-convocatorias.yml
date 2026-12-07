@@ -240,3 +240,20 @@ jobs:
           path: .ccj-monitor/convocatorias_depuradas.json
           include-hidden-files: true
           retention-days: 30
+      - name: Simular publicacion CCJ V62
+        run: python3 publicar_convocatorias.py
+
+      - name: Validar simulacion de publicacion
+        run: |
+          python3 -m json.tool .ccj-monitor/convocatorias_simuladas.json > /dev/null
+          python3 -m json.tool .ccj-monitor/reporte_publicacion.json > /dev/null
+
+      - name: Guardar reporte de publicacion
+        uses: actions/upload-artifact@v4
+        with:
+          name: publicacion-simulada-ccj
+          path: |
+            .ccj-monitor/convocatorias_simuladas.json
+            .ccj-monitor/reporte_publicacion.json
+          include-hidden-files: true
+          retention-days: 30
