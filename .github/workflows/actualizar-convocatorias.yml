@@ -1,0 +1,311 @@
+name: Monitoreo de convocatorias CCJ
+
+on:
+  schedule:
+    - cron: '0 15 * * *'
+  workflow_dispatch:
+    inputs:
+      publicar:
+        description: "Publicar en GitHub Pages (activar solo tras configurar Pages)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: monitoreo-ccj
+  cancel-in-progress: false
+
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Descargar archivos del portal
+        uses: actions/checkout@v4
+
+      - name: Validar archivo JSON
+        run: python3 -m json.tool convocatorias.json > /dev/null
+
+      - name: Recuperar historial anterior
+        uses: actions/cache/restore@v4
+        with:
+          path: .ccj-monitor
+          key: ccj-v3-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            ccj-v3-
+
+      - name: Detectar cambios en fuentes oficiales
+        run: |
+          python3 - <<'PY'
+          import urllib.request
+          import hashlib
+          import json
+          import time
+          from pathlib import Path
+          from datetime import datetime
+          from zoneinfo import ZoneInfo
+
+          fuentes = {
+              "Mis Programas Jalisco": "https://misprogramas.jalisco.gob.mx/",
+              "Buscador estatal": "https://misprogramas.jalisco.gob.mx/programas/panel/buscar?clasificacion=Programa+Social",
+              "Direccion de Becas": "https://apprende.jalisco.gob.mx/direccion-becas/",
+              "Portal de estudiantes": "https://apprende.jalisco.gob.mx/estudiantes/",
+              "Gobierno de Jalisco": "https://www.jalisco.gob.mx/",
+              "Asistencia Social": "https://ssas.jalisco.gob.mx/",
+              "DIF Jalisco": "https://difjalisco.gob.mx/",
+              "Igualdad Sustantiva": "https://igualdad.jalisco.gob.mx/",
+              "Desarrollo Economico": "https://sedeco.jalisco.gob.mx/",
+              "Periodico Oficial": "https://periodicooficial.jalisco.gob.mx/",
+              "Guadalajara": "https://guadalajara.gob.mx/",
+              "Zapopan": "https://www.zapopan.gob.mx/",
+              "Tlaquepaque": "https://www.tlaquepaque.gob.mx/",
+              "Tlajomulco": "https://tlajomulco.gob.mx/",
+              "Tonala": "https://tonala.gob.mx/"
+          }
+
+          carpeta = Path(".ccj-monitor")
+          carpeta.mkdir(exist_ok=True)
+          archivo = carpeta / "historial.json"
+
+          anterior = {}
+          if archivo.exists():
+              anterior = json.loads(
+                  archivo.read_text(encoding="utf-8")
+              )
+
+          historial = dict(anterior)
+          fecha = datetime.now(
+              ZoneInfo("America/Mexico_City")
+          ).isoformat()
+
+          reporte = []
+          correctas = 0
+          cambios = 0
+          nuevas = 0
+          pendientes = 0
+          iguales = 0
+
+          for nombre, url in fuentes.items():
+              for intento in range(3):
+                  try:
+                      req = urllib.request.Request(
+                          url,
+                          headers={"User-Agent": "CCJ-Monitor/3.0"}
+                      )
+
+                      with urllib.request.urlopen(
+                          req, timeout=15
+                      ) as r:
+                          contenido = r.read(2000000)
+
+                      huella = hashlib.sha256(
+                          contenido
+                      ).hexdigest()
+
+                      previo = anterior.get(nombre, {})
+
+                      if not previo.get("huella"):
+                          estado = "Primera consulta"
+                          nuevas += 1
+                      elif previo["huella"] != huella:
+                          estado = "Cambio detectado"
+                          cambios += 1
+                      else:
+                          estado = "Sin cambios"
+                          iguales += 1
+
+                      historial[nombre] = {
+                          "url": url,
+                          "huella": huella,
+                          "ultima_consulta_exitosa": fecha,
+                          "estado": estado
+                      }
+
+                      reporte.append({
+                          "fuente": nombre,
+                          "estado": estado,
+                          "url": url
+                      })
+
+                      print(f"{nombre}: {estado}")
+                      correctas += 1
+                      break
+
+                  except Exception as e:
+                      if intento == 2:
+                          pendientes += 1
+                          print(f"::warning::{nombre}: {e}")
+                          reporte.append({
+                              "fuente": nombre,
+                              "estado": "Pendiente de revision",
+                              "url": url
+                          })
+                      else:
+                          time.sleep(3)
+
+          archivo.write_text(
+              json.dumps(
+                  historial, ensure_ascii=False, indent=2
+              ),
+              encoding="utf-8"
+          )
+
+          resultado = {
+              "fecha": fecha,
+              "fuentes_accesibles": correctas,
+              "cambios_detectados": cambios,
+              "primeras_consultas": nuevas,
+              "sin_cambios": iguales,
+              "fuentes_pendientes": pendientes,
+              "detalle": reporte
+          }
+
+          (carpeta / "reporte.json").write_text(
+              json.dumps(
+                  resultado, ensure_ascii=False, indent=2
+              ),
+              encoding="utf-8"
+          )
+
+          print("===== RESUMEN CCJ V3.0 =====")
+          print(f"Fecha: {fecha}")
+          print(f"Fuentes accesibles: {correctas}")
+          print(f"Cambios detectados: {cambios}")
+          print(f"Primeras consultas: {nuevas}")
+          print(f"Sin cambios: {iguales}")
+          print(f"Fuentes pendientes: {pendientes}")
+
+          if correctas == 0:
+              raise SystemExit(1)
+          PY
+
+      - name: Guardar historial de consultas
+        uses: actions/cache/save@v4
+        with:
+          path: .ccj-monitor
+          key: ccj-v3-${{ github.run_id }}-${{ github.run_attempt }}
+
+      - name: Generar reporte descargable
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: reporte-monitoreo-ccj
+          path: .ccj-monitor/reporte.json
+          include-hidden-files: true
+          retention-days: 30
+      - name: Eliminar reportes anteriores restaurados
+        run: rm -f .ccj-monitor/convocatorias_{detectadas,validadas,depuradas,simuladas}.json .ccj-monitor/reporte_publicacion.json
+      - name: Extraer posibles convocatorias CCJ V4
+        run: python3 extraer_convocatorias.py
+
+      - name: Validar reporte de convocatorias
+        run: |
+          python3 -m json.tool .ccj-monitor/convocatorias_detectadas.json > /dev/null
+
+      - name: Guardar reporte de convocatorias detectadas
+        uses: actions/upload-artifact@v4
+        with:
+          name: convocatorias-detectadas-ccj
+          path: .ccj-monitor/convocatorias_detectadas.json
+          include-hidden-files: true
+          retention-days: 30
+
+      - name: Validar convocatorias CCJ V5
+        run: python3 validar_convocatorias.py
+
+      - name: Verificar reporte de validacion
+        run: |
+          python3 -m json.tool .ccj-monitor/convocatorias_validadas.json > /dev/null
+
+      - name: Guardar reporte de convocatorias validadas
+        uses: actions/upload-artifact@v4
+        with:
+          name: convocatorias-validadas-ccj
+          path: .ccj-monitor/convocatorias_validadas.json
+          include-hidden-files: true
+          retention-days: 30
+
+      - name: Instalar lector de documentos PDF
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y poppler-utils
+
+      - name: Depurar convocatorias CCJ V51
+        run: python3 depurar_convocatorias.py
+
+      - name: Verificar reporte de depuracion
+        run: |
+          python3 -m json.tool .ccj-monitor/convocatorias_depuradas.json > /dev/null
+
+      - name: Guardar reporte de convocatorias depuradas
+        uses: actions/upload-artifact@v4
+        with:
+          name: convocatorias-depuradas-ccj
+          path: .ccj-monitor/convocatorias_depuradas.json
+          include-hidden-files: true
+          retention-days: 30
+      - name: Simular publicacion CCJ V62
+        run: python3 publicar_convocatorias.py
+
+      - name: Validar simulacion de publicacion
+        run: |
+          python3 -m json.tool .ccj-monitor/convocatorias_simuladas.json > /dev/null
+          python3 -m json.tool .ccj-monitor/reporte_publicacion.json > /dev/null
+
+      - name: Guardar reporte de publicacion
+        uses: actions/upload-artifact@v4
+        with:
+          name: publicacion-simulada-ccj
+          path: |
+            .ccj-monitor/convocatorias_simuladas.json
+            .ccj-monitor/reporte_publicacion.json
+          include-hidden-files: true
+          retention-days: 30
+
+  publicar:
+    needs: verificar
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || inputs.publicar == true)
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/download-artifact@v4
+        with:
+          name: convocatorias-depuradas-ccj
+          path: .ccj-monitor
+      - name: Configurar Pages
+        uses: actions/configure-pages@v5
+      - name: Integrar directorio sin eliminar registros
+        run: |
+          python3 publicar_convocatorias.py --publicar
+          python3 -m json.tool convocatorias.json > /dev/null
+      - name: Preparar sitio publico
+        run: |
+          mkdir -p _site
+          cp index.html convocatorias.json _site/
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - name: Guardar cambios en main
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add convocatorias.json
+          if ! git diff --cached --quiet; then
+            git commit -m 'CCJ: actualizar directorio informativo'
+            git push origin HEAD:main
+          fi
+      - name: Publicar sitio
+        id: deployment
+        uses: actions/deploy-pages@v4
