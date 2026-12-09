@@ -209,6 +209,170 @@
       "cierre": null,
       "verificado": null,
       "nota": "Normativa de programas · verificar operación"
+    },
+    {
+      "id": "ccj-estatal-872",
+      "nombre": "Agroinnovadoras y Jovenes del Campo de Jalisco",
+      "fuente": "https://misprogramas.jalisco.gob.mx/programas/apoyo/Agroinnovadoras-y-Jovenes-del-Campo-de-Jalisco/872/2026",
+      "estado": "Directorio / inscripción no confirmada",
+      "inicio": null,
+      "cierre": null,
+      "verificado": null,
+      "nota": "Ficha del catálogo estatal 2026; inscripción y vigencia pendientes de confirmar.",
+      "tipo": "apoyos",
+      "municipio": "Jalisco",
+      "publicos": [],
+      "descripcion": "Consulta los requisitos y condiciones directamente en la ficha oficial."
+    },
+    {
+      "id": "ccj-estatal-717",
+      "nombre": "Alimentacion Escolar",
+      "fuente": "https://misprogramas.jalisco.gob.mx/programas/apoyo/Alimentacion-Escolar/717/2026",
+      "estado": "Directorio / inscripción no confirmada",
+      "inicio": null,
+      "cierre": null,
+      "verificado": null,
+      "nota": "Ficha del catálogo estatal 2026; inscripción y vigencia pendientes de confirmar.",
+      "tipo": "apoyos",
+      "municipio": "Jalisco",
+      "publicos": [
+        "estudiantes"
+      ],
+      "descripcion": "Consulta los requisitos y condiciones directamente en la ficha oficial."
+    },
+    {
+      "id": "ccj-estatal-757",
+      "nombre": "Apoyo economico para las hijas e hijos de mujeres victimas de feminicidio",
+      "fuente": "https://misprogramas.jalisco.gob.mx/programas/apoyo/Apoyo-economico-para-las-hijas-e-hijos-de-mujeres-victimas-de-feminicidio/757/2026",
+      "estado": "Directorio / inscripción no confirmada",
+      "inicio": null,
+      "cierre": null,
+      "verificado": null,
+      "nota": "Ficha del catálogo estatal 2026; inscripción y vigencia pendientes de confirmar.",
+      "tipo": "apoyos",
+      "municipio": "Jalisco",
+      "publicos": [],
+      "descripcion": "Consulta los requisitos y condiciones directamente en la ficha oficial."
+    },
+    {
+      "id": "ccj-estatal-1031",
+      "nombre": "Apoyos Economicos para los Pueblos y Comunidades Indigenas",
+      "fuente": "https://misprogramas.jalisco.gob.mx/programas/apoyo/Apoyos-Economicos-para-los-Pueblos-y-Comunidades-Indigenas/1031/2026",
+      "estado": "Directorio / inscripción no confirmada",
+      "inicio": null,
+      "cierre": null,
+      "verificado": null,
+      "nota": "Ficha del catálogo estatal 2026; inscripción y vigencia pendientes de confirmar.",
+      "tipo": "apoyos",
+      "municipio": "Jalisco",
+      "publicos": [],
+      "descripcion": "Consulta los requisitos y condiciones directamente en la ficha oficial."
+    },
+    {
+      "id": "ccj-estatal-698",
+      "nombre": "Atencion Alimentaria a Personas en Situacion de Vulnerabilidad",
+      "fuente": "https://misprogramas.jalisco.gob.mx/programas/apoyo/Atencion-Alimentaria-a-Personas-en-Situacion-de-Vulnerabilidad/698/2026",
+      "estado": "Directorio / inscripción no confirmada",
+      "inicio": null,
+      "cierre": null,
+      "verificado": null,
+      "nota": "Ficha del catálogo estatal 2026; inscripción y vigencia pendientes de confirmar.",
+      "tipo": "apoyos",
+      "municipio": "Jalisco",
+      "publicos": [],
+      "descripcion": "Consulta los requisitos y condiciones directamente en la ficha oficial."
+    },
+    {
+      "id": "ccj-estatal-719",
+      "nombre": "Atencion Alimentaria en los Primeros 1000 Dias y Primera Infancia",
+      "fuente": "https://misprogramas.jalisco.gob.mx/programas/apoyo/Atencion-Alimentaria-en-los-Primeros-1000-Dias-y-Primera-Infancia/719/2026",
+      "estado": "Directorio / inscripción no confirmada",
+      "inicio": null,
+      "cierre": null,
+      "verificado": null,
+      "nota": "Ficha del catálogo estatal 2026; inscripción y vigencia pendientes de confirmar.",
+      "tipo": "apoyos",
+      "municipio": "Jalisco",
+      "publicos": [],
+      "descripcion": "Consulta los requisitos y condiciones directamente en la ficha oficial."
+    },
+    {
+      "id": "ccj-estatal-167",
+      "nombre": "Becas para hijas e hijos de militares",
+      "fuente": "https://misprogramas.jalisco.gob.mx/programas/apoyo/Becas-para-hijas-e-hijos-de-militares/167/2026",
+      "estado": "Directorio / inscripción no confirmada",
+      "inicio": null,
+      "cierre": null,
+      "verificado": null,
+      "nota": "Ficha del catálogo estatal 2026; inscripción y vigencia pendientes de confirmar.",
+      "tipo": "becas",
+      "municipio": "Jalisco",
+      "publicos": [
+        "estudiantes"
+      ],
+      "descripcion": "Consulta los requisitos y condiciones directamente en la ficha oficial."
+    },
+    {
+      "id": "ccj-estatal-77",
+      "nombre": "Becas para hijas e hijos de policias",
+      "fuente": "https://misprogramas.jalisco.gob.mx/programas/apoyo/Becas-para-hijas-e-hijos-de-policias/77/2026",
+      "estado": "Directorio / inscripción no confirmada",
+      "inicio": null,
+      "cierre": null,
+      "verificado": null,
+      "nota": "Ficha del catálogo estatal 2026; inscripción y vigencia pendientes de confirmar.",
+      "tipo": "becas",
+      "municipio": "Jalisco",
+      "publicos": [
+        "estudiantes"
+      ],
+      "descripcion": "Consulta los requisitos y condiciones directamente en la ficha oficial."
+    },
+    {
+      "id": "ccj-estatal-1047",
+      "nombre": "Becas por la Interculturalidad para Estudiantes Indigenas de los Niveles Educativos Medio Superior y Superiorde los Pueblos y Comunidades Indigenas del Estado de Jalisco",
+      "fuente": "https://misprogramas.jalisco.gob.mx/programas/apoyo/Becas-por-la-Interculturalidad-para-Estudiantes-Indigenas-de-los-Niveles-Educativos-Medio-Superior-y-Superiorde-los-Pueblos-y-Comunidades-Indigenas-del-Estado-de-Jalisco/1047/2026",
+      "estado": "Directorio / inscripción no confirmada",
+      "inicio": null,
+      "cierre": null,
+      "verificado": null,
+      "nota": "Ficha del catálogo estatal 2026; inscripción y vigencia pendientes de confirmar.",
+      "tipo": "becas",
+      "municipio": "Jalisco",
+      "publicos": [
+        "estudiantes"
+      ],
+      "descripcion": "Consulta los requisitos y condiciones directamente en la ficha oficial."
+    },
+    {
+      "id": "ccj-estatal-761",
+      "nombre": "Empresarias de Alto Impacto",
+      "fuente": "https://misprogramas.jalisco.gob.mx/programas/apoyo/Empresarias-de-Alto-Impacto/761/2026",
+      "estado": "Directorio / inscripción no confirmada",
+      "inicio": null,
+      "cierre": null,
+      "verificado": null,
+      "nota": "Ficha del catálogo estatal 2026; inscripción y vigencia pendientes de confirmar.",
+      "tipo": "apoyos",
+      "municipio": "Jalisco",
+      "publicos": [
+        "emprendedoras"
+      ],
+      "descripcion": "Consulta los requisitos y condiciones directamente en la ficha oficial."
+    },
+    {
+      "id": "ccj-estatal-864",
+      "nombre": "Habita la Escena",
+      "fuente": "https://misprogramas.jalisco.gob.mx/programas/apoyo/Habita-la-Escena/864/2026",
+      "estado": "Directorio / inscripción no confirmada",
+      "inicio": null,
+      "cierre": null,
+      "verificado": null,
+      "nota": "Ficha del catálogo estatal 2026; inscripción y vigencia pendientes de confirmar.",
+      "tipo": "apoyos",
+      "municipio": "Jalisco",
+      "publicos": [],
+      "descripcion": "Consulta los requisitos y condiciones directamente en la ficha oficial."
     }
   ]
 }
