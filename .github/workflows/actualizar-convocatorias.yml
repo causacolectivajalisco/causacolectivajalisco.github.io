@@ -306,6 +306,9 @@ jobs:
             git commit -m 'CCJ: actualizar directorio informativo'
             git push origin HEAD:main
           fi
+      - name: Esperar disponibilidad del paquete
+        run: sleep 30
       - name: Publicar sitio
         id: deployment
         uses: actions/deploy-pages@v4
+    
