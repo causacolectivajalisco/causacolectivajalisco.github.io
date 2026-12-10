@@ -293,7 +293,7 @@ jobs:
       - name: Preparar sitio publico
         run: |
           mkdir -p _site
-          cp index.html convocatorias.json _site/
+          cp index.html convocatorias.json sitemap.xml _site/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
